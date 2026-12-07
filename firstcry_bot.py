@@ -392,46 +392,6 @@ def run_cycle(state: dict) -> None:
                         state["products"][url] = {"notified": False, "last_price": price}
                     else:
                         print(f"[INFO] Already alerted: {title} ({format_inr(price)})")
-
-                time.sleep(random.uniform(1.5, 3.5))
-except Exception as exc:
-                print(f"[ERROR] Failed product check ({url}): {exc}")
-
-        for url in CATEGORY_URLS:
-            try:
-                listings = check_category_listings(page, url)
-                if not listings:
-                    print(f"[WARN] No products parsed on {url}")
-                    continue
-
-                seen_ids = set(state["categories"].get(url, []))
-                if not seen_ids:
-                    state["categories"][url] = sorted(listings.keys())
-                    print(f"[INIT] Indexed {len(listings)} existing items from {url}")
-                    continue
-
-                new_ids = [pid for pid in listings if pid not in seen_ids]
-                for pid in new_ids:
-                    item = listings[pid]
-                    is_deal, reason = matches_filters(item["title"], item["price"])
-                    if is_deal:
-                        safe_title = html.escape(item["title"])
-                        msg = (
-                            f"<b>Fresh Stock Deal (FirstCry)</b>\n"
-                            f"<b>Item:</b> {safe_title}\n"
-                            f"<b>Price:</b> {format_inr(item['price'])}\n"
-                            f"<a href=\"{item['url']}\">View Product</a>"
-                        )
-                        send_telegram(msg)
-                        print(f"[ALERT] New matching drop: {item['title']} ({format_inr(item['price'])})")
-                    else:
-                        print(f"[SKIP] New listing ignored ({reason}): {item['title']}")
-
-                if new_ids:
-                    state["categories"][url] = sorted(seen_ids.union(new_ids))
-                else:
-                    print(f"[INFO] No new arrivals on {url}")
-
                 time.sleep(random.uniform(1.5, 3.5))
             except Exception as exc:
                 print(f"[ERROR] Failed category check ({url}): {exc}")
@@ -461,4 +421,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    
