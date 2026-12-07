@@ -22,7 +22,7 @@ SEND_TEST_ALERT = os.getenv("SEND_TEST_ALERT", "false").lower() == "true"
 PINCODE = "110066"
 
 # 2. Specific product URLs to watch for restocks / price drops
-PRODUCT_URLS = [
+PRODUCT_URLS = [ "https://www.firstcry.com/hotwheels/5/0/113?sort=bestseller&q=as_hot%20wheels&asid=53241"
     # "https://www.firstcry.com/hot-wheels/product-slug/12345678/product-detail",
 ]
 
@@ -32,10 +32,10 @@ CATEGORY_URLS = ["https://www.firstcry.com/toy-cars-trains-and-vehicles/5/94?sca
 ]
 
 # 4. Deal Filters (leave INCLUDE_KEYWORDS empty [] to alert on everything)
-INCLUDE_KEYWORDS = [ "ferrari", "porsche", "mercedes", "nissan", "Lamborghini"
+INCLUDE_KEYWORDS = [ "ferrari" , "porsche" , "mercedes" , "nissan" , "Lamborghini", "aston" , "audi"
     # "hot wheels",
     # "porsche",
-]
+] 
 MATCH_ALL_KEYWORDS = False  # False = match ANY keyword, True = match ALL keywords
 
 # Words to ignore in firstcry_bot.py titles
