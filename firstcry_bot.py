@@ -28,7 +28,7 @@ PRODUCT_URLS = ["https://www.firstcry.com/hot-wheels/hot-wheels-premium-2025-scu
 ]
 
 # 3. Search or category URLs to watch for fresh stock drops
-CATEGORY_URLS = ["https://www.firstcry.com/bonfino/0/0/113?sale=5,10&sort=bestseller&ref2=tid13_-international-brand-store-hotwheels_cpid-10148_pos6&ban_name_r=international-brand-store-hotwheels&vpos_r=6&cpid_r=10148&tmp_name_r=tid13&param11=cpid#sort=newarrivals"]
+CATEGORY_URLS = ["https://www.firstcry.com/hotwheels/5/0/113?sort=bestseller&q=as_hot%20wheels&asid=33241](https://www.firstcry.com/hotwheels/5/0/113?sort=bestseller&q=as_hot%20wheels&asid=33241"]
 
 # 4. Deal Filters (leave INCLUDE_KEYWORDS empty [] to alert on everything)
 INCLUDE_KEYWORDS = [ "ferrari","porsche","mercedes","nissan","Lamborghini","aston","audi","formula"] 
