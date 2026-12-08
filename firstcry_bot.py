@@ -338,9 +338,10 @@ def check_category_listings(page, url: str) -> dict[str, dict]:
             "price": price,
         }
 
-    return found
-  
-  def run_cycle(state: dict) -> None:
+      return found
+
+
+def run_cycle(state: dict) -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
