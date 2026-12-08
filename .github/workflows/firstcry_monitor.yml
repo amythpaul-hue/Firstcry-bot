@@ -3,7 +3,7 @@ name: FirstCry Stock Monitor
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/7 * * * *"
   workflow_dispatch:
     inputs:
       send_test_message:
