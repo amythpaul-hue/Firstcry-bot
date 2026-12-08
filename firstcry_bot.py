@@ -22,9 +22,8 @@ SEND_TEST_ALERT = os.getenv("SEND_TEST_ALERT", "false").lower() == "true"
 PINCODE = "110066"
 
 # 2. Specific product URLs to watch for restocks / price drops
-PRODUCT_URLS = ["https://www.firstcry.com/hot-wheels/hot-wheels-premium-2025-scuderia-ferrari-hp-16-1-64-scale-formula-1-die-cast-model-car/24961454/product-detail?ref2=fccor_cu_hot_wheels_pdp",
-                "https://www.firstcry.com/hot-wheels/hot-wheels-premium-car-culture-2-pack-featuring-plymouth-duster-funny-car-and-the-65-mrecury-comet-cyclone-die-cast-free-wheel-models-black/25079680/product-detail"
-    # "https://www.firstcry.com/hot-wheels/product-slug/12345678/product-detail",
+PRODUCT_URLS = [ 
+                # "https://www.firstcry.com/hot-wheels/product-slug/12345678/product-detail",
 ]
 
 # 3. Search or category URLs to watch for fresh stock drops
@@ -41,7 +40,7 @@ EXCLUDE_KEYWORDS = [
 ] 
 
 # Maximum selling price in INR (set to None for no price limit)
-MAX_PRICE_INR: Optional[float] = 1200.0
+MAX_PRICE_INR: Optional[float] = 1800.0
 ALERT_IF_PRICE_UNKNOWN = False
 
 STATE_FILE = Path("firstcry_state.json")
