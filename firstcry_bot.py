@@ -339,9 +339,8 @@ def check_category_listings(page, url: str) -> dict[str, dict]:
         }
 
     return found
-
-
-def run_cycle(state: dict) -> None:
+  
+  def run_cycle(state: dict) -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
@@ -383,97 +382,96 @@ def run_cycle(state: dict) -> None:
                         print(f"[INFO] OUT OF STOCK: {title}")
                         state["products"][url] = {"notified": False, "last_price": price}
                     elif not is_deal:
-                        print(f"[SKIP] {title} ({format_inr(price)}) — {reason}")
+                        print(f"[SKIP] {title} ({format_inr(price)}) - {reason}")
                         state["products"][url] = {"notified": False, "last_price": price}
                     else:
                         print(f"[INFO] Already alerted: {title} ({format_inr(price)})")
                 time.sleep(random.uniform(1.5, 3.5))
-                      except Exception as exc:
-            print(f"[ERROR] Failed product check ({url}): {exc}")
+            except Exception as exc:
+                print(f"[ERROR] Failed product check ({url}): {exc}")
 
-    for url in CATEGORY_URLS:
-        try:
-            page.goto(url, wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(3000)
-            page.mouse.wheel(0, 1800)
-            page.wait_for_timeout(1500)
+        for url in CATEGORY_URLS:
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                page.wait_for_timeout(3000)
+                page.mouse.wheel(0, 1800)
+                page.wait_for_timeout(1500)
 
-            raw_items = page.evaluate(
-                """() => {
-                    const seen = new Set();
-                    const results = [];
-                    const links = document.querySelectorAll('a[href*="/product-detail"]');
-                    for (const a of links) {
-                        const cleanUrl = a.href.split('?')[0];
-                        if (!cleanUrl || seen.has(cleanUrl)) continue;
-                        const card = a.closest('.list_block, .li_inner_block, [class*="list_block"], [class*="prod"], li, div') || a.parentElement;
-                        const img = card ? card.querySelector('img[alt]') : null;
-                        const title = (a.getAttribute('title') || (img && img.alt) || a.innerText || '').trim();
-                        if (!title || title.length < 4) continue;
-                        seen.add(cleanUrl);
-                        const cardText = card ? card.innerText : a.innerText;
-                        results.push({ id: cleanUrl, url: cleanUrl, title: title, text: cardText || '' });
-                    }
-                    return results;
-                }"""
-            )
-
-            items = []
-            for raw in raw_items:
-                text_lower = raw["text"].lower()
-                in_stock = not any(
-                    flag in text_lower for flag in ("out of stock", "sold out", "notify me")
-                )
-                price_match = re.search(r"(?:₹|rs\.?)\s*([0-9,]+(?:\.[0-9]+)?)", text_lower)
-                price = float(price_match.group(1).replace(",", "")) if price_match else None
-                items.append(
-                    {
-                        "id": raw["id"],
-                        "url": raw["url"],
-                        "title": raw["title"],
-                        "price": price,
-                        "in_stock": in_stock,
-                    }
+                raw_items = page.evaluate(
+                    """() => {
+                        const seen = new Set();
+                        const results = [];
+                        const links = document.querySelectorAll('a[href*="/product-detail"]');
+                        for (const a of links) {
+                            const cleanUrl = a.href.split('?')[0];
+                            if (!cleanUrl || seen.has(cleanUrl)) continue;
+                            const card = a.closest('.list_block, .li_inner_block, [class*="list_block"], [class*="prod"], li, div') || a.parentElement;
+                            const img = card ? card.querySelector('img[alt]') : null;
+                            const title = (a.getAttribute('title') || (img && img.alt) || a.innerText || '').trim();
+                            if (!title || title.length < 4) continue;
+                            seen.add(cleanUrl);
+                            const cardText = card ? card.innerText : a.innerText;
+                            results.push({ id: cleanUrl, url: cleanUrl, title: title, text: cardText || '' });
+                        }
+                        return results;
+                    }"""
                 )
 
-            if not items:
-                print(f"[WARN] No products parsed on category page: {url}")
-                continue
+                items = []
+                for raw in raw_items:
+                    text_lower = raw["text"].lower()
+                    in_stock = not any(
+                        flag in text_lower for flag in ("out of stock", "sold out", "notify me")
+                    )
+                    price_match = re.search(r"(?:₹|rs\.?)\s*([0-9,]+(?:\.[0-9]+)?)", text_lower)
+                    price = float(price_match.group(1).replace(",", "")) if price_match else None
+                    items.append(
+                        {
+                            "id": raw["id"],
+                            "url": raw["url"],
+                            "title": raw["title"],
+                            "price": price,
+                            "in_stock": in_stock,
+                        }
+                    )
 
-            first_time = url not in state["categories"]
-            known_ids = set(state["categories"].get(url, []))
-            state["categories"][url] = [item["id"] for item in items]
+                if not items:
+                    print(f"[WARN] No products parsed on category page: {url}")
+                    continue
 
-            if first_time:
-                print(f"[INIT] Indexed {len(items)} existing items for category: {url}")
-            else:
-                new_items = [item for item in items if item["id"] not in known_ids]
-                if not new_items:
-                    print(f"[INFO] Checked {len(items)} items (0 new) for category: {url}")
-                for item in new_items:
-                    is_deal, reason = matches_filters(item["title"], item["price"])
-                    if item["in_stock"] and is_deal:
-                        safe_title = html.escape(item["title"])
-                        msg = (
-                            f"<b>New Arrival Alert (FirstCry)</b>\n"
-                            f"<b>Item:</b> {safe_title}\n"
-                            f"<b>Price:</b> {format_inr(item['price'])}\n"
-                            f"<b>Pincode:</b> {PINCODE}\n"
-                            f"<a href=\"{item['url']}\">Buy on FirstCry</a>"
-                        )
-                        send_telegram(msg)
-                        print(f"[ALERT] New arrival matched: {item['title']} ({format_inr(item['price'])})")
-                    else:
-                        print(f"[SKIP] {item['title']} ({format_inr(item['price'])}) - {reason}")
+                first_time = url not in state["categories"]
+                known_ids = set(state["categories"].get(url, []))
+                state["categories"][url] = [item["id"] for item in items]
 
-            time.sleep(random.uniform(1.5, 3.5))
-        except Exception as exc:
-            print(f"[ERROR] Failed category check ({url}): {exc}")
+                if first_time:
+                    print(f"[INIT] Indexed {len(items)} existing items for category: {url}")
+                else:
+                    new_items = [item for item in items if item["id"] not in known_ids]
+                    if not new_items:
+                        print(f"[INFO] Checked {len(items)} items (0 new) for category: {url}")
+                    for item in new_items:
+                        is_deal, reason = matches_filters(item["title"], item["price"])
+                        if item["in_stock"] and is_deal:
+                            safe_title = html.escape(item["title"])
+                            msg = (
+                                f"<b>New Arrival Alert (FirstCry)</b>\n"
+                                f"<b>Item:</b> {safe_title}\n"
+                                f"<b>Price:</b> {format_inr(item['price'])}\n"
+                                f"<b>Pincode:</b> {PINCODE}\n"
+                                f"<a href=\"{item['url']}\">Buy on FirstCry</a>"
+                            )
+                            send_telegram(msg)
+                            print(f"[ALERT] New arrival matched: {item['title']} ({format_inr(item['price'])})")
+                        else:
+                            print(f"[SKIP] {item['title']} ({format_inr(item['price'])}) - {reason}")
 
-    browser.close()
-
+                time.sleep(random.uniform(1.5, 3.5))
+            except Exception as exc:
                 print(f"[ERROR] Failed category check ({url}): {exc}")
+
         browser.close()
+
+
 def main() -> None:
     if SEND_TEST_ALERT:
         cap_label = format_inr(MAX_PRICE_INR) if MAX_PRICE_INR is not None else "No cap"
