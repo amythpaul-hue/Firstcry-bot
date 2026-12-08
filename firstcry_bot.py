@@ -22,20 +22,16 @@ SEND_TEST_ALERT = os.getenv("SEND_TEST_ALERT", "false").lower() == "true"
 PINCODE = "110066"
 
 # 2. Specific product URLs to watch for restocks / price drops
-PRODUCT_URLS = [ "https://www.firstcry.com/hotwheels/5/0/113?sort=bestseller&q=as_hot%20wheels&asid=53241"
+PRODUCT_URLS = ["https://www.firstcry.com/hot-wheels/hot-wheels-premium-2025-scuderia-ferrari-hp-16-1-64-scale-formula-1-die-cast-model-car/24961454/product-detail?ref2=fccor_cu_hot_wheels_pdp",
+                "https://www.firstcry.com/hot-wheels/hot-wheels-premium-car-culture-2-pack-featuring-plymouth-duster-funny-car-and-the-65-mrecury-comet-cyclone-die-cast-free-wheel-models-black/25079680/product-detail
     # "https://www.firstcry.com/hot-wheels/product-slug/12345678/product-detail",
 ]
 
 # 3. Search or category URLs to watch for fresh stock drops
-CATEGORY_URLS = ["https://www.firstcry.com/toy-cars-trains-and-vehicles/5/94?scat=94@@@@@@@@@@1@0@20@@@@@@@@@@@@@@@&age=0,1,2,3,4,5,17,18,7,8,9,10,11&ref2=tid13_pictorial-menu-default-toys-winter-def-toycarstrainsandvehicles_combo0_cl-toys-and-gaming_pos8&ban_name_r=toys-winter-def-toycarstrainsandvehicles&vpos_r=8&cat_id_r=13&cat_name_r=toys-and-gaming&tmp_name_r=tid13&param11=catlanding#sort=Popularity&cat=5&subcat=94&pcode=110066&index=undefined&age=0,1,2,3,4,5,17,18,7,8,9,10,11&brands=113"
-    # "https://www.firstcry.com/hot-wheels/0/0/113?sort=newarrivals",
-]
+CATEGORY_URLS = ["https://www.firstcry.com/bonfino/0/0/113?sale=5,10&sort=bestseller&ref2=tid13_-international-brand-store-hotwheels_cpid-10148_pos6&ban_name_r=international-brand-store-hotwheels&vpos_r=6&cpid_r=10148&tmp_name_r=tid13&param11=cpid#sort=newarrivals"]
 
 # 4. Deal Filters (leave INCLUDE_KEYWORDS empty [] to alert on everything)
-INCLUDE_KEYWORDS = [ "ferrari" , "porsche" , "mercedes" , "nissan" , "Lamborghini", "aston" , "audi"
-    # "hot wheels",
-    # "porsche",
-] 
+INCLUDE_KEYWORDS = [ "ferrari","porsche","mercedes","nissan","Lamborghini","aston","audi","formula"] 
 MATCH_ALL_KEYWORDS = False  # False = match ANY keyword, True = match ALL keywords
 
 # Words to ignore in firstcry_bot.py titles
@@ -45,7 +41,7 @@ EXCLUDE_KEYWORDS = [
 ] 
 
 # Maximum selling price in INR (set to None for no price limit)
-MAX_PRICE_INR: Optional[float] = 1000.0
+MAX_PRICE_INR: Optional[float] = 1200.0
 ALERT_IF_PRICE_UNKNOWN = False
 
 STATE_FILE = Path("firstcry_state.json")
