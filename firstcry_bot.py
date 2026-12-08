@@ -33,16 +33,7 @@ CATEGORY_URLS = [
 ]
 
 # 4. Deal Filters (leave INCLUDE_KEYWORDS empty [] to alert on everything)
-INCLUDE_KEYWORDS = [
-    "ferrari",
-    "porsche",
-    "mercedes",
-    "nissan",
-    "lamborghini",
-    "aston",
-    "audi",
-    "formula",
-]
+INCLUDE_KEYWORDS = []
 MATCH_ALL_KEYWORDS = False  # False = match ANY keyword, True = match ALL keywords
 
 # Words to ignore in FirstCry titles
