@@ -23,7 +23,6 @@ PINCODE = "110066"
 
 # 2. Specific product URLs to watch for restocks / price drops
 PRODUCT_URLS = ["https://www.firstcry.com/hot-wheels/hot-wheels-premium-2025-scuderia-ferrari-hp-16-1-64-scale-formula-1-die-cast-model-car/24961454/product-detail?ref2=fccor_cu_hot_wheels_pdp",
-                "https://www.firstcry.com/hot-wheels/hot-wheels-premium-car-culture-2-pack-featuring-plymouth-duster-funny-car-and-the-65-mrecury-comet-cyclone-die-cast-free-wheel-models-black/25079680/product-detail",
                 "https://www.firstcry.com/hot-wheels/hot-wheels-car-culture-team-transport-97-porsche-911-gt3-r992-with-fleet-flyer-transport-truck-in-light-green/24854850/product-detail",
                 "https://www.firstcry.com/hot-wheels/hot-wheels-bmw-m3-wagon-die-cast-free-wheel-toy-car-blue-and-gold/24514773/product-detail",
                 "https://www.firstcry.com/hot-wheels/hot-wheels-premium-oracle-red-bull-racing-formula-1-team-die-cast-car-multicolor/22592486/product-detail",
