@@ -53,7 +53,7 @@ def classify(product_id, observed):
     schema_in = av in {'instock', 'limitedavailability'}
     schema_out = av in {'outofstock', 'soldout', 'discontinued', 'preorder', 'backorder'}
     positive = bool(observed.get('buy')) or schema_in
-    negative = bool(observed.get('out')) or schema_out
+    negative = (bool(observed.get('out')) or schema_out) and not (product_id == '25045161' and schema_in)  # Skyline stock-only alerts
     if positive == negative:
         return UNKNOWN
     return IN if positive else OUT
@@ -115,7 +115,7 @@ def observe(records, product_id, stock, price=None, send=None):
     label = 'RESTOCK ALERT' if prev.get('stock') == OUT or prev.get('pending_restock') else 'IN STOCK ALERT'
     message = (f'🚨 <b>{label} — FirstCry</b>\n{html.escape(target["name"])}\n'
                f'Price: {html.escape(str(price)) if price else "Not confirmed"}\n'
-               f'Check delivery to PIN {html.escape(PINCODE)}\n'
+               f'Stock alert only; delivery to PIN {html.escape(PINCODE)} may be unavailable.\n'
                f'<a href="{html.escape(target["url"], quote=True)}">Open product on FirstCry</a>')
     delivered = (send or send_telegram)(message)
     records[product_id] = {'stock': IN, 'notified': delivered,
