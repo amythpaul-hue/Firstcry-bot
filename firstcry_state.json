@@ -258,5 +258,15 @@
       "last_price": 809.1,
       "notified": false
     }
+  },
+  "two_target_restocks_v1": {
+    "25045161": {
+      "notified": false,
+      "stock": "out"
+    },
+    "25045656": {
+      "notified": false,
+      "stock": "out"
+    }
   }
 }
