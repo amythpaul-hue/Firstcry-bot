@@ -261,8 +261,9 @@
   },
   "two_target_restocks_v1": {
     "25045161": {
-      "notified": false,
-      "stock": "out"
+      "notified": true,
+      "pending_restock": false,
+      "stock": "in"
     },
     "25045656": {
       "notified": false,
