@@ -188,18 +188,40 @@ def set_pin(page):
     print('[WARN] Could not verify PIN; alert is not a delivery promise')
 
 
+
+def unknown_reason(product_id, observed):
+    # Report only public product evidence, not page HTML, cookies or tokens.
+    if not url_matches(observed.get('url', ''), product_id):
+        return 'Product URL did not match expected ID; may have redirected'
+    name = observed.get('name', '')
+    if not name:
+        return 'Exact product heading/structured Product record not found'
+    if not title_matches(name, product_id):
+        return 'Product title did not match exact expected variant'
+    av = (observed.get('availability') or '').lower().rsplit('/', 1)[-1]
+    schema_in = av in {'instock', 'limitedavailability'}
+    schema_out = av in {'outofstock', 'soldout', 'discontinued', 'preorder', 'backorder'}
+    buy, out = bool(observed.get('buy')), bool(observed.get('out'))
+    positive, negative = buy or schema_in, out or schema_out
+    category = ('contradictory stock signals' if positive and negative
+                else 'no recognized stock signal')
+    schema = av if schema_in or schema_out else 'missing/unrecognized'
+    return f'{category}; buy_control={buy}; out_control={out}; structured_availability={schema}'
+
 def check_stock(page, product_id, initial=False):
     target = PRODUCTS[product_id]
     open_product(page,target)
     if initial: set_pin(page)
     observed = {}
     # Wait for actual product data; FirstCry can initially render a generic shell.
-    for _ in range(8):
+    for attempt in range(20):
         observed = page.evaluate(DETAIL_JS,list(target['tokens']))
         status = classify(product_id,observed)
         if status != UNKNOWN:
             return status, observed.get('price')
-        page.wait_for_timeout(1000)
+        if attempt < 19:
+            page.wait_for_timeout(1000)
+    print(f'[DIAGNOSTIC] {product_id}: {unknown_reason(product_id, observed)}')
     return UNKNOWN, None
 
 
