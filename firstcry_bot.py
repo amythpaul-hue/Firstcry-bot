@@ -1,4 +1,4 @@
-"""FirstCry restock-only alerts: two exact Hot Wheels listings."""
+"""FirstCry restock-only alerts: nine exact Hot Wheels listings."""
 import html
 import json
 import os
@@ -24,6 +24,43 @@ PRODUCTS = {
         'tokens': ('hotwheels', 'porsche911', 'gt3rs', 'cyan'),
     },
 }
+PRODUCTS.update({
+    '23075648': {
+        'name': 'Black Ferrari SF90 Stradale — 41/250',
+        'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-ferrari-sf90-stradale-41-250-die-cast-toy-car-black/23075648/product-detail',
+        'tokens': ('hotwheels', 'ferrarisf90stradale', 'black'),
+    },
+    '24776061': {
+        'name': 'Black Nissan Skyline HT 2000GT-X — 244/250',
+        'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-nissan-skyline-ht-2000gt-x-244-250-toy-car-black/24776061/product-detail',
+        'tokens': ('hotwheels', 'nissanskylineht2000gtx', 'black'),
+    },
+    '25052440': {
+        'name': 'Red Ferrari 308 GTS — Ferrari Series 33/250',
+        'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-ferrari-308-gts-die-cast-carferrari-series-33-250-red/25052440/product-detail',
+        'tokens': ('hotwheels', 'ferrari308gts', 'red'),
+    },
+    '25052763': {
+        'name': 'Black Ford GT40 — Mid Engines 21/250',
+        'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-ford-gt40-die-cast-car-mid-engines-series-21-250-black/25052763/product-detail',
+        'tokens': ('hotwheels', 'fordgt40', 'black'),
+    },
+    '25053204': {
+        'name': 'Black BMW M4 GT3 — HW Starting Grid 73/250',
+        'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-bmw-m4-gt3-die-cast-car-hw-starting-grid-73-250-black/25053204/product-detail',
+        'tokens': ('hotwheels', 'bmwm4gt3', 'black'),
+    },
+    '25079675': {
+        'name': 'White McLaren Premium Car Culture 2-Pack',
+        'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-premium-car-culture-mclaren-2-pack-die-cast-free-wheel-models-white/25079675/product-detail',
+        'tokens': ('hotwheels', 'mclaren', '2pack', 'white'),
+    },
+    '25079681': {
+        'name': 'Premium Car Culture Cyberpunk 2077 2-Pack Porsche 930 and Quadra Turbo-R V-Tech',
+        'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-premium-car-culture-cyberpunk-2077-2-pack-die-cast-models-of-the-porsche-930-and-quadra-turbo-r-v-tech-die-cast-free-wheel-models-golden/25079681/product-detail',
+        'tokens': ('hotwheels', 'cyberpunk2077', '2pack', 'porsche930', 'quadra', 'golden'),
+    },
+})
 # No category feeds, price-change alerts, alternate colours, or other listings.
 STATE_FILE = Path('firstcry_state.json')
 STATE_KEY = 'two_target_restocks_v1'
@@ -97,7 +134,7 @@ def send_telegram(message):
 def observe(records, product_id, stock, price=None, send=None):
     """In-stock now or a confirmed restock alerts once; unknown preserves state."""
     if product_id not in PRODUCTS:
-        raise ValueError('Product is not on the two-item allowlist')
+        raise ValueError('Product is not on the nine-item allowlist')
     if stock not in {IN, OUT, UNKNOWN}:
         raise ValueError('Invalid stock status')
     if stock == UNKNOWN:
@@ -248,7 +285,7 @@ def cycle(state):
 
 def main():
     if SEND_TEST_ALERT:
-        return 0 if send_telegram('✅ <b>FirstCry two-car tracker test</b>\nNissan Skyline BNR34 (Black) and Porsche 911 GT3 RS (Cyan)') else 1
+        return 0 if send_telegram('✅ <b>FirstCry nine-listing tracker test</b>\nNine exact Hot Wheels listings') else 1
     if not DRY_RUN and not (TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID):
         print('[ERROR] Configure GitHub Telegram secrets'); return 1
     state=read_state()
