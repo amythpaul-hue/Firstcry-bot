@@ -266,8 +266,9 @@
       "stock": "in"
     },
     "25045656": {
-      "notified": false,
-      "stock": "out"
+      "notified": true,
+      "pending_restock": false,
+      "stock": "in"
     }
   }
 }
