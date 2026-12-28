@@ -260,15 +260,35 @@
     }
   },
   "two_target_restocks_v1": {
+    "23075648": {
+      "notified": false,
+      "stock": "out"
+    },
+    "24776061": {
+      "notified": false,
+      "stock": "out"
+    },
     "25045161": {
       "notified": true,
       "pending_restock": false,
       "stock": "in"
     },
     "25045656": {
+      "notified": false,
+      "stock": "out"
+    },
+    "25052763": {
       "notified": true,
       "pending_restock": false,
       "stock": "in"
+    },
+    "25079675": {
+      "notified": false,
+      "stock": "out"
+    },
+    "25079681": {
+      "notified": false,
+      "stock": "out"
     }
   }
 }
